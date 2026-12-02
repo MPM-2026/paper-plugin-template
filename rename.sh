@@ -57,6 +57,9 @@ replace "$OLD_PKG" "$NEW_PKG" $JAVA_FILES src/main/resources/plugin.yml
 # shellcheck disable=SC2086
 replace "$OLD_NAME" "$NEW_NAME" $JAVA_FILES src/main/resources/plugin.yml settings.gradle.kts
 
+# Show the plugin name in the test server's MOTD.
+NAME="$NEW_NAME" perl -pi -e 's/^motd=.*/motd=$ENV{NAME} test server/' dev-server/server.properties
+
 echo "Done: plugin '$NEW_NAME' in package '$NEW_PKG'."
 echo "The jar will now be build/libs/$NEW_NAME.jar."
 echo "Commit the change, then you can delete rename.sh."
